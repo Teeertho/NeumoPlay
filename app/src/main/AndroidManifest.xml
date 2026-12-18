@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".NeumoPlayApp"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NeumoPlay">
+
+        <!-- Home / Library Launcher Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.NeumoPlay"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Dedicated Player Activity that pops up in Android's "Open with" sheet like VLC -->
+        <activity
+            android:name=".PlayerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
+            android:excludeFromRecents="false"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.NeumoPlay.Player">
+
+            <!-- Video MIME types (mp4, mkv, webm, mov, avi, 3gp, ts, etc.) -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+
+            <!-- Audio MIME types (mp3, m4a, aac, wav, flac, ogg, opus, etc.) -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+
+            <!-- Lottie / JSON MIME types -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="application/x-lottie" />
+                <data android:mimeType="application/lottie+json" />
+            </intent-filter>
+
+            <!-- Fallback for file managers sending text/plain, octet-stream, zip, or */* with known extension -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathSuffix=".json" />
+                <data android:pathSuffix=".JSON" />
+                <data android:pathSuffix=".lottie" />
+                <data android:pathSuffix=".LOTTIE" />
+                <data android:pathSuffix=".mp4" />
+                <data android:pathSuffix=".MP4" />
+                <data android:pathSuffix=".mkv" />
+                <data android:pathSuffix=".MKV" />
+                <data android:pathSuffix=".webm" />
+                <data android:pathSuffix=".mov" />
+                <data android:pathSuffix=".avi" />
+                <data android:pathSuffix=".m4v" />
+                <data android:pathSuffix=".3gp" />
+                <data android:pathSuffix=".flv" />
+                <data android:pathSuffix=".ts" />
+                <data android:pathSuffix=".mp3" />
+                <data android:pathSuffix=".MP3" />
+                <data android:pathSuffix=".m4a" />
+                <data android:pathSuffix=".aac" />
+                <data android:pathSuffix=".wav" />
+                <data android:pathSuffix=".flac" />
+                <data android:pathSuffix=".ogg" />
+                <data android:pathSuffix=".opus" />
+            </intent-filter>
+
+            <!-- Fallback with no MIME type specified (e.g. file:// intents) -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:pathSuffix=".json" />
+                <data android:pathSuffix=".lottie" />
+                <data android:pathSuffix=".mp4" />
+                <data android:pathSuffix=".mkv" />
+                <data android:pathSuffix=".webm" />
+                <data android:pathSuffix=".mov" />
+                <data android:pathSuffix=".avi" />
+                <data android:pathSuffix=".m4v" />
+                <data android:pathSuffix=".3gp" />
+                <data android:pathSuffix=".mp3" />
+                <data android:pathSuffix=".m4a" />
+                <data android:pathSuffix=".aac" />
+                <data android:pathSuffix=".wav" />
+                <data android:pathSuffix=".flac" />
+                <data android:pathSuffix=".ogg" />
+                <data android:pathSuffix=".opus" />
+            </intent-filter>
+
+            <!-- Also support Share -> NeumoPlay from WhatsApp, Telegram, Files, etc. -->
+            <intent-filter android:label="@string/open_with_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/zip" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

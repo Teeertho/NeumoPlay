@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer shadow ring -->
+    <path
+        android:fillColor="#14171D"
+        android:pathData="M56,31 C70.36,31 82,42.64 82,57 C82,71.36 70.36,83 56,83 C41.64,83 30,71.36 30,57 C30,42.64 41.64,31 56,31 Z" />
+    <!-- Subtle highlight ring -->
+    <path
+        android:fillColor="#2C323E"
+        android:pathData="M52,27 C66.36,27 78,38.64 78,53 C78,67.36 66.36,79 52,79 C37.64,79 26,67.36 26,53 C26,38.64 37.64,27 52,27 Z" />
+    <!-- Soft neumorphic circular button -->
+    <path
+        android:fillColor="#232833"
+        android:pathData="M54,29 C67.81,29 79,40.19 79,54 C79,67.81 67.81,79 54,79 C40.19,79 29,67.81 29,54 C29,40.19 40.19,29 54,29 Z" />
+    <!-- Vibrant periwinkle play triangle with rounded join -->
+    <path
+        android:fillColor="#6C8CFF"
+        android:pathData="M47,42.5 C47,40.9 48.75,39.9 50.15,40.75 L67.6,51.25 C68.95,52.05 68.95,53.95 67.6,54.75 L50.15,65.25 C48.75,66.1 47,65.1 47,63.5 Z" />
+    <!-- Small cyan Lottie spark dot -->
+    <path
+        android:fillColor="#4CE0D2"
+        android:pathData="M71,36 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>
